@@ -2,10 +2,10 @@ import {admin} from '../../../lib/supabase.js';
 import {session} from '../../../lib/session.js';
 import {validMonth} from '../../../lib/domain.mjs';
 import {makeAnalytics,aiAggregate} from '../../../lib/analytics.mjs';
-import {generateGemini,hasText} from '../../../lib/gemini.js';
+import {generateGemini,hasText,logGeminiFailure} from '../../../lib/gemini.js';
 import {json,failure,sameOrigin} from '../../../lib/http.js';
 
-export const maxDuration=30;
+export const maxDuration=60;
 export async function POST(request){
   if(!sameOrigin(request))return failure('Invalid request origin.',403);
   try{
@@ -21,5 +21,5 @@ export async function POST(request){
     const {result,model}=await generateGemini(s.workspace,prompt,aiAggregate(analytics));
     if(!hasText(result,['summary','observation','limitation','processNextStep']))return failure('The AI returned an incomplete summary.',502);
     return json({...Object.fromEntries(['summary','observation','limitation','processNextStep'].map(k=>[k,result[k]])),model,month:input.month});
-  }catch(e){return failure(e.status?e.message:'AI insights could not be generated. The analytics remain available.',e.status||503);}
+  }catch(e){logGeminiFailure('insights',e);return failure(e.status?e.message:'AI insights could not be generated. The analytics remain available.',e.status||503);}
 }

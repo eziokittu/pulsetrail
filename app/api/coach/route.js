@@ -1,8 +1,8 @@
 import {session} from '../../../lib/session.js';
 import {validateReview} from '../../../lib/domain.mjs';
-import {generateGemini,hasText} from '../../../lib/gemini.js';
+import {generateGemini,hasText,logGeminiFailure} from '../../../lib/gemini.js';
 import {json,failure,sameOrigin} from '../../../lib/http.js';
-export const maxDuration=30;
+export const maxDuration=60;
 export async function POST(request) {
   if(!sameOrigin(request))return failure('Invalid request origin.',403);
   try {
@@ -17,5 +17,5 @@ export async function POST(request) {
     const {result,model}=await generateGemini(s.workspace,instructions,{scores,observations:input.comment.trim()});
     if(!hasText(result,['feedback','nextStep','coachingNote','tone','toneReason','toneSuggestion'])||!['Constructive','Direct','Needs care','Unclear'].includes(result.tone))return failure('The coach returned an incomplete suggestion.',502);
     return json({...Object.fromEntries(['feedback','nextStep','coachingNote','tone','toneReason','toneSuggestion'].map(k=>[k,result[k]])),model});
-  }catch(e){return failure(e.status?e.message:'AI request failed. Your draft is still available.',e.status||503);}
+  }catch(e){logGeminiFailure('coach',e);return failure(e.status?e.message:'AI request failed. Your draft is still available.',e.status||503);}
 }
