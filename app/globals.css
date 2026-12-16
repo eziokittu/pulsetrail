@@ -33,3 +33,28 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:900px){.mobile-backdrop{display:block;position:fixed;z-index:14;inset:0;border:0;background:#06132688}.analytics-grid{grid-template-columns:1fr 1fr}.trend-chart{gap:7px}}
 @media(max-width:700px){.analytics-grid,.insight-result{grid-template-columns:1fr}.analytics-context{align-items:flex-start;flex-direction:column;gap:5px}.department-grid{grid-template-columns:1fr 1fr;padding:0 16px 16px}.insight-controls{align-items:stretch;flex-direction:column;gap:3px}.analytic-list,.trend-wrap,.insights-body{padding-left:16px;padding-right:16px}.trend-column>span{font-size:9px}.insights-card .panel-header{align-items:flex-start}.distribution-row{grid-template-columns:95px 1fr}}
 @media(max-width:380px){.department-grid{grid-template-columns:1fr}.trend-chart{gap:3px}.trend-column>span{font-size:8px}}
+
+
+/* Phone roster: show the review action beside the ratings instead of off-screen in a wide table. */
+@media(max-width:700px){
+  .table-scroll{overflow-x:visible;padding:0 12px}
+  .table-scroll table{display:block;min-width:0;width:100%}
+  .table-scroll thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .table-scroll tbody{display:grid;gap:12px}
+  .table-scroll tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border);border-radius:11px;padding:12px;gap:10px;background:var(--surface)}
+  .table-scroll tbody td{display:block;padding:0;border:0;white-space:normal;min-width:0}
+  .table-scroll tbody td:first-child{grid-column:1/-1}
+  .table-scroll tbody td:nth-child(2){grid-column:1/-1;color:var(--muted);font-size:12px}
+  .table-scroll tbody td:nth-child(n+3):nth-child(-n+5){background:var(--surface2);border-radius:7px;text-align:center;padding:8px 2px}
+  .table-scroll tbody td:nth-child(3)::before{content:"Quality"}
+  .table-scroll tbody td:nth-child(4)::before{content:"Attendance"}
+  .table-scroll tbody td:nth-child(5)::before{content:"Teamwork"}
+  .table-scroll tbody td:nth-child(n+3):nth-child(-n+5)::before{display:block;font-size:10px;color:var(--muted);margin-bottom:4px}
+  .table-scroll tbody td:nth-child(6){grid-column:1;align-self:center}
+  .table-scroll tbody td:nth-child(7){grid-column:2/-1;text-align:right}
+  .table-scroll .action-btn{min-height:44px;justify-content:center;width:100%;font-size:12px}
+  .rating{min-height:44px}
+  .topbar .icon-btn,.topbar .switch-btn,.drawer-head .icon-btn{min-height:44px}
+  .sidebar .nav-btn{min-height:44px}
+  .login-content .role-card{min-height:144px}
+}
