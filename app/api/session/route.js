@@ -1,6 +1,7 @@
 import {admin,authClient} from '../../../lib/supabase.js';
 import {session,createSession,changeRole,clearSession,publicSession} from '../../../lib/session.js';
 import {json,failure,sameOrigin} from '../../../lib/http.js';
+import {logWorkspaceFailure} from '../../../lib/workspace-errors.mjs';
 export const dynamic='force-dynamic';
 export async function GET() {
   try {
@@ -20,5 +21,5 @@ export async function POST(request) {
     const s=action==='demo'?await createSession({mode:'demo',role,employeeId}):action==='switch'?await changeRole(role,employeeId):null;
     if(!s)return failure('Sign in first.',401);
     return json({session:publicSession(s)});
-  }catch{return failure('Unable to open the workspace. Check the Supabase configuration.');}
+  }catch(error){logWorkspaceFailure('session_create',error);return failure('Workspace service unavailable. Please try again shortly or contact the administrator.',503);}
 }

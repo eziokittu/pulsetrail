@@ -1,6 +1,7 @@
 import {NextResponse} from 'next/server';
 import {authClient} from '../../../lib/supabase.js';
 import {createSession} from '../../../lib/session.js';
+import {logWorkspaceFailure} from '../../../lib/workspace-errors.mjs';
 export async function GET(request) {
   const base=process.env.APP_URL||new URL(request.url).origin;
   const code=new URL(request.url).searchParams.get('code');
@@ -11,5 +12,5 @@ export async function GET(request) {
     if(error)throw error;
     await createSession({mode:'google'});
     return NextResponse.redirect(new URL('/',base));
-  }catch{return NextResponse.redirect(new URL('/?auth=failed',base));}
+  }catch(error){logWorkspaceFailure('oauth_callback',error);return NextResponse.redirect(new URL('/?auth=failed',base));}
 }
