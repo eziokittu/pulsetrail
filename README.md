@@ -39,5 +39,5 @@ See [technical notes](docs/technical.md) for architecture, AI rationale, and lim
 
 ### Manager analytics and AI
 - Open Analytics to view coverage and submitted rating trends, dimension averages, rating distributions, and department review completion. Neither missing reviews nor unavailable values are treated as zero.
-- Optional Gemini Feedback Coach analyzes draft wording and suggests improved feedback; AI review insights summarizes anonymous aggregate metrics. Both share daily app limits (5 per workspace, 20 globally) and never decide employment outcomes. Only use a Gemini free-tier project with billing disabled.
+- Optional Gemini Feedback Coach analyzes draft wording and suggests improved feedback; AI review insights summarizes anonymous aggregate metrics. Both share daily app limits (5 per workspace, 20 globally) and never decide employment outcomes. Only use a Gemini free-tier project with billing disabled. The default is Gemini 3.5 Flash-Lite; Gemini 3.8 Flash is configurable. When the service is unavailable, the app presents clearly labeled calculated analytics and a local writing checklist, not fabricated AI output.
 - The navy/gold palette is inspired by Crystal Group's corporate brand; the PulseTrail interface and product identity are original.

@@ -3,6 +3,7 @@ import {useEffect,useMemo,useState,useRef} from 'react';
 import {Activity,ArrowRight,ArrowUpRight,CalendarDays,Check,ChevronDown,ChevronLeft,ChevronRight,ClipboardCheck,Clock,LayoutDashboard,LogOut,Moon,Search,Sparkles,Sun,Users,X,UserRound,Menu,Plus,ShieldCheck,MessageSquare,TrendingUp,AlertCircle,RefreshCw} from 'lucide-react';
 import {dimensions,ratingLabels,monthNow,monthLabel,average,score,initials} from '../lib/domain.mjs';
 import Analytics from './analytics.js';
+import {draftChecklist} from '../lib/local-guidance.mjs';
 import {BarChart3} from 'lucide-react';
 
 const colors=['jade','blue','amber','violet','rose'];
@@ -25,12 +26,12 @@ function RoleSelect({user,employees,onSwitch,onLogout,theme,toggle,busy,error}){
 }
 function ReviewEditor({employee,month,existing,onClose,onSave,onNotify}){
   const [draft,setDraft]=useState(existing?fromReview(existing,month):blank(employee,month));
-  const [ai,setAi]=useState(null),[coaching,setCoaching]=useState(false),[consent,setConsent]=useState(false),[saving,setSaving]=useState(false),[error,setError]=useState('');
+  const [ai,setAi]=useState(null),[coaching,setCoaching]=useState(false),[consent,setConsent]=useState(false),[saving,setSaving]=useState(false),[error,setError]=useState(''),[coachUnavailable,setCoachUnavailable]=useState(false);
   const ref=useRef(null);
   useEffect(()=>{ref.current?.focus();const handler=e=>{if(e.key==='Escape'&&!saving&&!coaching)onClose()};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler);},[saving,coaching,onClose]);
-  const set=(key,value)=>{setDraft(p=>({...p,[key]:value}));setAi(null);setError('');};
+  const set=(key,value)=>{setDraft(p=>({...p,[key]:value}));setAi(null);setError('');setCoachUnavailable(false);};
   const valid=dimensions.every(d=>draft[d.key]>=1&&draft[d.key]<=5)&&draft.comment.trim().length>0;
-  const generate=async()=>{setCoaching(true);setError('');setAi(null);try{setAi(await request('/api/coach',{...draft,consent}));}catch(e){setError(e.message);}finally{setCoaching(false);}};
+  const generate=async()=>{setCoaching(true);setError('');setAi(null);setCoachUnavailable(false);try{setAi(await request('/api/coach',{...draft,consent}));}catch(e){setError(e.message);setCoachUnavailable(true);}finally{setCoaching(false);}};
   const save=async e=>{e.preventDefault();setSaving(true);setError('');try{await onSave(draft);onNotify(existing?'Review updated successfully.':'Review submitted successfully.');onClose();}catch(e){setError(e.message);}finally{setSaving(false);}};
   const combined=ai?ai.feedback+'\n\nNext step: '+ai.nextStep:'';
   return <div className="overlay" onClick={e=>{if(e.target===e.currentTarget&&!saving&&!coaching)onClose()}}><section className="review-drawer" role="dialog" aria-modal="true" aria-labelledby="editor-title" tabIndex={-1} ref={ref}>
@@ -42,7 +43,7 @@ function ReviewEditor({employee,month,existing,onClose,onSave,onNotify}){
       <textarea id="feedback" maxLength={1500} value={draft.comment} onChange={e=>set('comment',e.target.value)} placeholder="What went well? What could improve next month?" rows={5} required/><div className="text-count">{draft.comment.length}/1500</div>
       <div className="coach-box"><div className="row coach-title"><div className="coach-icon"><Sparkles size={21}/></div><div><h4>Feedback Coach</h4><span className="muted">Powered by Gemini · Optional</span></div></div><p>Check your draft wording, specificity and tone, then generate constructive feedback. Gemini does not judge the employee, change ratings, or invent performance evidence.</p><label className="consent"><input type="checkbox" checked={consent} onChange={e=>setConsent(e.target.checked)}/> I confirm these are fictional notes with no personal or confidential information.</label><button className="button coach-button" type="button" disabled={!valid||draft.comment.trim().length<12||!consent||coaching||saving} onClick={generate}><Sparkles size={17}/>{coaching?'Generating suggestion…':'Analyze tone & suggest feedback'}</button>
       {ai&&<div className="coach-result" aria-live="polite"><div className="tone-card"><div className="analytic-row-label"><strong>Draft tone</strong><span className={"tone-tag "+(ai.tone==="Needs care"?"tone-care":"")}>{ai.tone}</span></div><p>{ai.toneReason}</p><small>{ai.toneSuggestion}</small></div><strong>Suggested feedback</strong><p>{ai.feedback}</p><strong>Next step</strong><p>{ai.nextStep}</p><div className="coach-note">{ai.coachingNote}</div><button type="button" className="button primary" disabled={combined.length>1500} onClick={()=>{setDraft(p=>({...p,comment:combined}));setAi(null);}}>Use suggestion <Check size={16}/></button><p className="muted small">AI examines the wording only. Review and edit before submitting.</p></div>}</div>
-      {error&&<ErrorBanner message={error}/>}<footer className="drawer-actions"><button className="button outline" type="button" onClick={onClose} disabled={saving||coaching}>Cancel</button><button type="submit" className="button primary" disabled={!valid||saving||coaching}><Check size={17}/>{saving?'Saving…':existing?'Save changes':'Submit review'}</button></footer>
+      {error&&<ErrorBanner message={error}/>} {coachUnavailable&&<div className="coach-result"><strong>Offline writing checklist</strong><p className="muted small">Rule-based suggestions about the draft, not AI-generated feedback.</p><ul>{draftChecklist(draft.comment).map(item=><li key={item}>{item}</li>)}</ul></div>}<footer className="drawer-actions"><button className="button outline" type="button" onClick={onClose} disabled={saving||coaching}>Cancel</button><button type="submit" className="button primary" disabled={!valid||saving||coaching}><Check size={17}/>{saving?'Saving…':existing?'Save changes':'Submit review'}</button></footer>
     </form>
   </section></div>
 }
