@@ -136,3 +136,18 @@ button:disabled{cursor:not-allowed}
   .top-actions .icon-btn,.breadcrumbs .icon-btn{width:38px;min-width:38px}
 }
 @media(max-width:360px){.top-profile{max-width:76px}.crumb-current{max-width:75px}.top-actions .exit-demo{padding:5px}.top-actions .switch-btn{padding:5px}}
+/* Identity is conveyed by text, without a photo or initials placeholder. */
+.person-cell,.member-identity,.review-person,.profile-detail{gap:0}
+.profile-detail{min-width:140px;padding:12px 16px;justify-content:flex-start;align-items:center}
+.profile-detail strong{overflow-wrap:anywhere}
+/* The backdrop owns scrolling gestures without hiding the page scrollbar. */
+.focus-overlay,.focus-panel,.review-form,.confirm-dialog,.menu-panel{overscroll-behavior:contain}
+.review-queue{display:grid;gap:8px;margin:0 0 18px;background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:10px;padding:12px 16px}
+.queue-line{display:flex;align-items:center;gap:10px;min-width:0;font-size:13px}
+.queue-line>div{min-width:0;flex:1}.queue-line strong,.queue-line>div>span{display:block}.queue-line>div>span{font-size:12px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.queue-failed{color:var(--danger,#b74448)}.queue-failed+.queue-failed{border-top:1px solid var(--border);padding-top:8px}
+.queue-line .button{min-height:34px;padding:6px 12px;flex-shrink:0}.queue-line .icon-btn{flex-shrink:0}
+.saving-status{background:var(--primary-soft);color:var(--primary-text)}.failed-status{color:var(--danger,#b74448);background:var(--surface2)}
+.mini-spinner,.status .mini-spinner{width:15px;height:15px;display:inline-block;border:2px solid currentColor;border-right-color:transparent;background:transparent;border-radius:50%;flex-shrink:0;animation:spin .7s linear infinite}
+@media(prefers-reduced-motion:reduce){.mini-spinner,.status .mini-spinner{animation:none}}
+@media(max-width:600px){.profile-detail{min-width:0}.review-queue{padding:10px}.queue-line{flex-wrap:wrap}.queue-line>div{flex-basis:65%}}

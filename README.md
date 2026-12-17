@@ -18,7 +18,7 @@ Production: https://pulsetrail-crystalgroup.vercel.app/
 - Managers can change workspace details, add up to ten new addresses per import, update member details and roles, remove members and delete workspaces. Removal deletes that member's reviews. The last manager must assign another manager before leaving, except when they are the final member and explicitly confirm deleting the workspace. Members may leave their own workspace.
 - Members can view only their own reviews and update their display name. Real records are never seeded with fictional reviews.
 - The dedicated `/demo` route uses a separate signed demo cookie and fictional records. Its role switch cannot grant access to real data.
-- Review scores are required; written feedback is optional. Feedback Coach automatically analyzes the wording when a review is saved, using Gemini if configured and available. A labeled local estimate is used otherwise.
+- Review scores are required; written feedback is optional. Review saves run independently in the background so managers can continue reviewing other team members. Each review is persisted with a local tone estimate first; Gemini refinement is scheduled after the API response when available. A version check prevents older AI results replacing newer edits. Failed saves keep their draft in memory with retry and discard controls.
 - Team insights are manager-only, with charts, score filters and optional aggregate AI summaries. Scores are descriptive, not employment recommendations.
 
 ## Deployment
