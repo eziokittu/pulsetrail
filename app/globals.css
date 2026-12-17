@@ -151,3 +151,23 @@ button:disabled{cursor:not-allowed}
 .mini-spinner,.status .mini-spinner{width:15px;height:15px;display:inline-block;border:2px solid currentColor;border-right-color:transparent;background:transparent;border-radius:50%;flex-shrink:0;animation:spin .7s linear infinite}
 @media(prefers-reduced-motion:reduce){.mini-spinner,.status .mini-spinner{animation:none}}
 @media(max-width:600px){.profile-detail{min-width:0}.review-queue{padding:10px}.queue-line{flex-wrap:wrap}.queue-line>div{flex-basis:65%}}
+/* Annual appraisal and automatically generated review insights */
+.smart-insights{margin-bottom:20px;border-left:4px solid var(--gold);min-width:0}
+.smart-insights .panel-header{flex-wrap:wrap;gap:12px}
+.smart-insights .insights-body{display:grid;gap:10px}
+.smart-controls{justify-content:space-between;align-items:center;flex-wrap:wrap}
+.smart-controls .button{min-height:36px;padding:7px 12px}
+.ai-loading{display:flex;align-items:center;gap:9px;color:var(--muted);padding:8px 0}
+.compact-insights .insight-result{padding-top:5px;gap:8px}
+.insight-detail-button{justify-self:start;border:0;background:transparent;color:var(--primary);font-weight:700;text-decoration:underline;padding:4px 0}
+.appraisal-comparison,.appraisal-coverage{margin-bottom:20px;min-width:0}
+.appraisal-comparison .panel-header{flex-wrap:wrap;gap:12px}
+.appraisal-note{display:flex;gap:10px;align-items:flex-start;margin:0 20px 14px;padding:12px;border-radius:9px;background:var(--surface2);color:var(--muted);font-size:12px;line-height:1.55}
+.appraisal-note svg{flex-shrink:0;color:var(--primary)}
+.appraisal-leader{display:flex;align-items:center;gap:14px;margin:0 20px 14px;background:var(--primary-soft);border:1px solid var(--border);border-radius:12px;padding:15px;min-width:0}
+.appraisal-leader>div:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.leader-mark{width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;border-radius:11px;background:var(--gold);color:#10274e}
+.leader-score{font-size:27px;font-weight:800;color:var(--primary);font-variant-numeric:tabular-nums;white-space:nowrap}.leader-score small{font-size:12px;color:var(--muted)}
+.appraisal-table-wrap{overflow:auto}.appraisal-table{width:100%;border-collapse:collapse;table-layout:auto}.appraisal-table th,.appraisal-table td{text-align:left;padding:13px 14px;white-space:nowrap}.appraisal-table th{font-size:10px;color:var(--muted);background:var(--surface2);letter-spacing:.04em}.appraisal-table tr{border-bottom:1px solid var(--border)}.appraisal-table th:first-child,.appraisal-table td:first-child{padding-left:20px}.appraisal-name{display:flex;align-items:center;gap:10px;white-space:normal;min-width:190px}.appraisal-name>div{min-width:0}.appraisal-name small,.appraisal-name .small{display:block;color:var(--muted)}.rank-chip{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--surface2);color:var(--muted);font-weight:700;flex-shrink:0}.rank-chip.best{background:var(--gold);color:#10274e}.appraisal-table td .analytics-track{min-width:60px;margin-top:5px;height:5px}
+.appraisal-months{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:12px;padding:0 20px 20px}.appraisal-months>div{display:grid;gap:7px}
+@media(max-width:680px){.appraisal-table-wrap{overflow:visible;padding:0 12px}.appraisal-table thead{display:none}.appraisal-table,.appraisal-table tbody{display:block;width:100%}.appraisal-table tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:1px solid var(--border);border-radius:10px;margin-bottom:10px;padding:10px}.appraisal-table td{display:block;padding:8px!important;text-align:center;background:var(--surface2);border-radius:8px;min-width:0;white-space:normal}.appraisal-table td:first-child{grid-column:1/-1;text-align:left;background:transparent}.appraisal-table td:not(:first-child)::before{content:attr(data-label);display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.appraisal-name{min-width:0}.appraisal-leader,.appraisal-note{margin-left:12px;margin-right:12px}.appraisal-leader{gap:9px;padding:10px}.leader-score{font-size:23px}.leader-mark{width:35px;height:35px}.appraisal-months{grid-template-columns:repeat(3,minmax(0,1fr))}.smart-controls .button{font-size:12px}.smart-insights .panel-header h2{font-size:17px}}

@@ -18,3 +18,7 @@ test('AI payload omits person identifiers, comments and departmental groups',()=
   const aggregate=JSON.stringify(aiAggregate(makeAnalytics(employees,[r(1,'2026-12',4,5,3)],'2026-12')));
   for(const excluded of ['name','employee_id','comment','Do not transmit','departments','Ops'])assert.ok(!aggregate.includes(excluded),excluded);
 });
+test('AI suppresses rating details for cohorts smaller than three',()=>{
+ const a=aiAggregate(makeAnalytics(employees,[r(1,'2026-12',4,5,3),r(2,'2026-12',3,4,4)],'2026-12'));
+ assert.equal(a.current.average,null);assert.deepEqual(a.scores,[]);assert.deepEqual(a.distribution,[]);
+});

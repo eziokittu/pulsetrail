@@ -1,6 +1,6 @@
 # PulseTrail
 
-A responsive workspace for monthly performance reviews, member feedback and team analytics.
+A responsive workspace for monthly performance reviews, member feedback, team analytics and AI-assisted annual appraisals.
 
 Production: https://pulsetrail-crystalgroup.vercel.app/
 
@@ -19,7 +19,8 @@ Production: https://pulsetrail-crystalgroup.vercel.app/
 - Members can view only their own reviews and update their display name. Real records are never seeded with fictional reviews.
 - The dedicated `/demo` route uses a separate signed demo cookie and fictional records. Its role switch cannot grant access to real data.
 - Review scores are required; written feedback is optional. Review saves run independently in the background so managers can continue reviewing other team members. Each review is persisted with a local tone estimate first; Gemini refinement is scheduled after the API response when available. A version check prevents older AI results replacing newer edits. Failed saves keep their draft in memory with retry and discard controls.
-- Team insights are manager-only, with charts, score filters and optional aggregate AI summaries. Scores are descriptive, not employment recommendations.
+- Team insights are manager-only, with charts, score filters and automatic Gemini summaries enabled by default for eligible cohorts. Managers can turn automatic analysis off; monthly and annual requests send aggregate counts and ratings (not names or feedback), require at least three reviewed members, and retain a clearly labelled local fallback. Automatic attempts are limited per period type per browser session/day; the server enforces shared daily quotas.
+- Annual appraisal compares current team members using equally weighted submitted monthly ratings, with at least three reviewed months required to rank, ties sharing ranks, year and department filters, and explicit coverage. Gemini explains workspace-wide aggregate performance patterns, limitations and calibration steps. Scores describe recorded reviews, not employment recommendations.
 
 ## Deployment
 
