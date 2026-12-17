@@ -14,8 +14,8 @@ Production: https://pulsetrail-crystalgroup.vercel.app/
 
 ## Workspaces
 
-- Google-authenticated users create a real workspace or join one when a manager adds their verified email. Up to five memberships per address, including invitations. Roles are scoped to each workspace.
-- Managers can change workspace details, add up to ten new addresses per import, update member details and roles, remove members and delete workspaces. Removal deletes that member's reviews. At least one manager must remain.
+- Google-authenticated users create a real workspace or join one when a manager adds their verified email. Up to five memberships per address, including invitations. Roles are scoped to each workspace. Membership is created immediately; Google authentication accounts are created only on first sign-in. Managers can copy a link or invitation message, open a BCC email draft after bulk addition, or email a link from each member row. No email is sent automatically.
+- Managers can change workspace details, add up to ten new addresses per import, update member details and roles, remove members and delete workspaces. Removal deletes that member's reviews. The last manager must assign another manager before leaving, except when they are the final member and explicitly confirm deleting the workspace. Members may leave their own workspace.
 - Members can view only their own reviews and update their display name. Real records are never seeded with fictional reviews.
 - The dedicated `/demo` route uses a separate signed demo cookie and fictional records. Its role switch cannot grant access to real data.
 - Review scores are required; written feedback is optional. Feedback Coach automatically analyzes the wording when a review is saved, using Gemini if configured and available. A labeled local estimate is used otherwise.

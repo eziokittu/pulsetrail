@@ -7,7 +7,7 @@ export async function POST(request){
  try{
  const actor=await realIdentity();if(!actor)return failure('Sign in with Google first.',401);
  const {action,workspaceId,input={}}=await request.json();
- if(!['create','rename','delete','invite','update-member','remove-member','display-name'].includes(action))return failure('Invalid action.',400);
+ if(!['create','rename','delete','invite','update-member','remove-member','leave','display-name'].includes(action))return failure('Invalid action.',400);
  if(action!=='create'&&!isUuid(workspaceId))return failure('Choose a workspace.',400);
  const payload={...input};
  if(action==='create')payload.displayName=actor.name;

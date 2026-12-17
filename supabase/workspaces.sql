@@ -46,7 +46,7 @@ create or replace function public.manage_real_workspace(p_actor text,p_action te
 returns jsonb language plpgsql security invoker set search_path=public as $$
 declare actor public.workspace_members%rowtype; target public.workspace_members%rowtype;
  wid uuid; addr text; item jsonb; added integer:=0; skipped integer:=0; blocked integer:=0;
- role_value text; display_value text; workspace_name text;
+ role_value text; display_value text; workspace_name text; added_emails text[] := array[]::text[];
 begin
  perform pg_advisory_xact_lock(970646);
  if p_action='create' then
@@ -65,6 +65,21 @@ begin
    update public.workspace_members set name=display_value where id=actor.id;
    return jsonb_build_object('ok',true);
  end if;
+ -- A member can leave only their own membership, independent of role.
+ if p_action='leave' or (p_action='remove-member' and p_input->>'memberId'=actor.id::text) then
+   if (select count(*) from public.workspace_members where workspace_id=p_workspace)=1 then
+     if coalesce(p_input->>'confirmDelete','false')<>'true' then
+       return jsonb_build_object('error','Leaving as the final member deletes this workspace. Confirm permanent deletion first.');
+     end if;
+     delete from public.workspaces where id=p_workspace;
+     return jsonb_build_object('ok',true,'deletedWorkspace',true);
+   end if;
+   if actor.role='manager' and (select count(*) from public.workspace_members where workspace_id=p_workspace and role='manager')<=1 then
+     return jsonb_build_object('error','Assign another manager before leaving this workspace.');
+   end if;
+   delete from public.workspace_members where id=actor.id;
+   return jsonb_build_object('ok',true,'deletedWorkspace',false);
+ end if;
  if actor.role<>'manager' then return jsonb_build_object('error','Only managers can manage this workspace.'); end if;
  if p_action='rename' then
    workspace_name:=trim(p_input->>'name');
@@ -82,9 +97,9 @@ begin
      if exists(select 1 from public.workspace_members where workspace_id=p_workspace and email=addr) then skipped:=skipped+1;continue;end if;
      if (select count(*) from public.workspace_members where email=addr)>=5 then blocked:=blocked+1;continue;end if;
      insert into public.workspace_members(workspace_id,email,name,role,title) values(p_workspace,addr,left(split_part(addr,'@',1),100),role_value,case when role_value='manager' then 'Manager' else 'Team member' end);
-     added:=added+1;
+     added:=added+1; added_emails:=array_append(added_emails,addr);
    end loop;
-   return jsonb_build_object('added',added,'skipped',skipped,'blocked',blocked);
+   return jsonb_build_object('added',added,'skipped',skipped,'blocked',blocked,'addedEmails',to_jsonb(added_emails));
  elsif p_action in ('update-member','remove-member') then
    select * into target from public.workspace_members where workspace_id=p_workspace and id=(p_input->>'memberId')::uuid;
    if target.id is null then return jsonb_build_object('error','Member not found.'); end if;
