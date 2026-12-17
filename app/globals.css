@@ -123,3 +123,16 @@ input,textarea,select{color-scheme:inherit;accent-color:var(--primary)}input[typ
 button:disabled{cursor:not-allowed}
 @media(max-width:900px){.member-settings-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.onboarding-panel{flex-wrap:wrap;gap:12px;padding:16px}.onboarding-panel>div:nth-child(2){flex-basis:calc(100% - 65px)}.onboarding-panel .button{width:100%;justify-content:center}.overlay-workspace-menu{padding:76px 10px 10px}.overlay-role-menu{padding:66px 10px 10px}.crumb-link{font-size:11px}.crumb-current{font-size:11px}.breadcrumbs>svg{display:block;width:11px}.crumb-link,.crumb-current{max-width:105px;overflow:hidden;text-overflow:ellipsis}.heading-actions{width:100%}.workspace-card-actions .button{flex:1}.share-link .button{padding:8px}.member-share .button{font-size:12px}}
+/* Keep the entire header within the viewport, including both working breadcrumb links. */
+@media(max-width:600px){
+  .topbar{gap:5px;padding-inline:8px;min-width:0}
+  .breadcrumbs{flex:1 1 0;min-width:0;gap:3px}
+  .breadcrumbs>.mobile-menu,.breadcrumbs>svg,.crumb-link{flex-shrink:0}
+  .crumb-current{flex:0 1 auto;min-width:0;max-width:105px}
+  .top-actions{flex:0 0 auto;gap:4px}
+  .top-profile{max-width:96px;min-width:0;padding:8px;gap:3px}
+  .top-profile span{min-width:0;white-space:nowrap}
+  .top-profile svg{flex-shrink:0}
+  .top-actions .icon-btn,.breadcrumbs .icon-btn{width:38px;min-width:38px}
+}
+@media(max-width:360px){.top-profile{max-width:76px}.crumb-current{max-width:75px}.top-actions .exit-demo{padding:5px}.top-actions .switch-btn{padding:5px}}
